@@ -1,0 +1,313 @@
+% \usepackage{booktabs,adjustbox,graphicx}
+\begin{table}[t]\centering\small
+\caption{The flag (calibrated score $\geq 0.6$) against human labels, with 95\% Wilson intervals.}\label{tab:judge}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrcrrrrccc}\toprule
+Sample & $n$ & AUC & TP & FP & FN & TN & Sensitivity & Specificity & Precision \\\midrule
+Development set & 2,127 & 0.867 & 413 & 47 & 651 & 1,016 & 0.39 (0.36, 0.42) & 0.96 (0.94, 0.97) & 0.90 (0.87, 0.92) \\
+Test set (random sample) & 400 & 0.904 & 36 & 12 & 44 & 308 & 0.45 (0.35, 0.56) & 0.96 (0.94, 0.98) & 0.75 (0.61, 0.85) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Precision depends on the share of conspiracy videos in the sample; the development set contains more of them than the random test set.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Median views of conspiracy and other videos (unadjusted; the first row uses the human-labeled subset).}\label{tab:views}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrr}\toprule
+Classification & Conspiracy $n$ & Other $n$ & Median views, conspiracy & Median views, other & Ratio \\\midrule
+Human label & 1,144 & 2,015 & 4,316 & 2,022 & 2.13 \\
+Judge flag ($\geq 0.6$) & 50,140 & 546,594 & 4,248 & 1,971 & 2.16 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Corpus by year of upload. The flagged share is the share of videos scored at or above the flagging threshold; it is not corrected for labeling error.}\label{tab:byyear}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}\toprule
+Year & Videos & Channels active & Flagged share \\\midrule
+2006 & 158 & 18 & 1.9\% \\
+2007 & 1,247 & 66 & 6.8\% \\
+2008 & 3,718 & 114 & 8.1\% \\
+2009 & 6,780 & 214 & 12.5\% \\
+2010 & 11,116 & 292 & 11.8\% \\
+2011 & 19,029 & 418 & 10.7\% \\
+2012 & 24,827 & 533 & 12.3\% \\
+2013 & 29,104 & 638 & 12.1\% \\
+2014 & 29,314 & 704 & 11.9\% \\
+2015 & 40,295 & 811 & 12.1\% \\
+2016 & 49,042 & 936 & 11.6\% \\
+2017 & 73,762 & 1,029 & 9.5\% \\
+2018 & 78,977 & 1,075 & 8.1\% \\
+2019 & 77,976 & 1,072 & 6.5\% \\
+2020 & 74,781 & 1,009 & 5.0\% \\
+2021 & 65,383 & 878 & 3.4\% \\
+2022 & 11,225 & 595 & 3.3\% \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Cumulative views of conspiracy and other videos, by classification (unadjusted). The ratio is the median for conspiracy videos divided by the median for other videos; the interval is a bootstrap 95\% interval over videos.}\label{tab:views_summary}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrrrcrr}\toprule
+Classification & Sample & Conspiracy $n$ & Other $n$ & Median, conspiracy & Median, other & Ratio of medians & Mean, conspiracy & Mean, other \\\midrule
+Human label & labeled videos & 1,144 & 2,015 & 4,316 & 2,022 & 2.13 (1.88, 2.56) & 27,245 & 20,031 \\
+Qwen flag & labeled videos & 521 & 2,638 & 4,473 & 2,512 & 1.78 (1.48, 2.31) & 33,010 & 20,596 \\
+gpt-6-luna flag & labeled videos & 31 & 84 & 4,620 & 12,014 & 0.38 (0.16, 0.63) & 31,124 & 27,103 \\
+\midrule
+Qwen flag & videos scored by both judges & 1,060 & 19,631 & 11,057 & 10,728 & 1.03 (0.91, 1.19) & 60,353 & 35,007 \\
+gpt-6-luna flag & videos scored by both judges & 3,534 & 17,157 & 9,700 & 10,914 & 0.89 (0.79, 0.98) & 50,909 & 33,297 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Views are highly skewed, so medians are the main summary. The judges' flags are not corrected for labeling error.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Human-labeled videos by year of upload: counts, the conspiracy share, and median views.}\label{tab:labeled_year}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{rrrrrr}\toprule
+Year & Other $n$ & Conspiracy $n$ & Conspiracy share & Median views, other & Median views, conspiracy \\\midrule
+2006 & 2 & 0 & 0.0\% & 48,846 & -- \\
+2007 & 5 & 1 & 16.7\% & 812 & 4,076 \\
+2008 & 14 & 2 & 12.5\% & 3,475 & 17,450 \\
+2009 & 18 & 16 & 47.1\% & 2,050 & 19,337 \\
+2010 & 30 & 19 & 38.8\% & 1,289 & 4,363 \\
+2011 & 64 & 47 & 42.3\% & 1,056 & 3,170 \\
+2012 & 89 & 44 & 33.1\% & 2,124 & 3,110 \\
+2013 & 99 & 66 & 40.0\% & 1,579 & 3,875 \\
+2014 & 94 & 74 & 44.0\% & 1,610 & 3,471 \\
+2015 & 117 & 115 & 49.6\% & 1,801 & 6,403 \\
+2016 & 169 & 115 & 40.5\% & 2,747 & 4,346 \\
+2017 & 263 & 160 & 37.8\% & 2,594 & 3,093 \\
+2018 & 257 & 134 & 34.3\% & 1,917 & 4,414 \\
+2019 & 271 & 115 & 29.8\% & 3,263 & 5,520 \\
+2020 & 256 & 125 & 32.8\% & 1,708 & 3,257 \\
+2021 & 233 & 101 & 30.2\% & 2,052 & 5,272 \\
+2022 & 34 & 10 & 22.7\% & 1,209 & 15,358 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Years with very few videos give unstable medians.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Difference in views between conspiracy and other videos, adjusted for year of upload (year-adjusted) and additionally for the channel (within channel). Percentage difference in views $+1$ with 95\% intervals clustered by channel.}\label{tab:views_adj}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrcrrc}\toprule
+Classification & Sample & $n$ & Year-adjusted & $n$ (within) & Channels & Within channel \\\midrule
+Human label & labeled videos & 3,159 & 113.8\% (57.6, 190.0) & 2,033 & 271 & 44.8\% (23.9, 69.3) \\
+Qwen flag & labeled videos & 3,159 & 122.6\% (59.8, 210.0) & 1,401 & 173 & 51.8\% (22.3, 88.4) \\
+gpt-6-luna flag & labeled videos & 115 & 41.9\% ($-$61.6, 424.7) & 81 & 7 & 55.2\% ($-$9.7, 167.0) \\
+\midrule
+Qwen flag & videos scored by both judges & 20,691 & 97.5\% (5.6, 269.3) & 16,957 & 40 & 55.7\% (34.4, 80.5) \\
+gpt-6-luna flag & videos scored by both judges & 20,691 & 47.2\% ($-$31.6, 216.4) & 19,879 & 49 & 49.8\% (34.7, 66.6) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Percentage difference $=100(e^{b}-1)$, where $b$ is the coefficient on conspiracy in a regression of $\log(1+\text{views})$. Within-channel models use only channels with both kinds of video. Associations, not causal effects.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Likes and comments per 1,000 views, conspiracy vs. other videos. Coefficients are differences in the rate (per 1,000 views), adjusted for year of upload and, in the last column, for the channel; 95\% intervals clustered by channel.}\label{tab:rates_adj}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrrcc}\toprule
+Classification & Sample & Median, conspiracy & Median, other & $n$ & Year-adjusted & Within channel \\\midrule
+\textit{Likes per 1,000 views} &  &  &  &  &  &  \\
+Human label & labeled videos & 30.1 & 36.4 & 2,969 & $-$0.92 ($-$3.87, 2.03) & $-$1.60 ($-$3.77, 0.57) \\
+Qwen flag & labeled videos & 21.9 & 37.0 & 2,969 & $-$3.78 ($-$7.05, $-$0.52) & $-$2.01 ($-$6.37, 2.35) \\
+gpt-6-luna flag & labeled videos & 28.4 & 90.1 & 107 & $-$23.03 ($-$42.04, $-$4.01) & $-$4.55 ($-$18.90, 9.81) \\
+Qwen flag & videos scored by both judges & 22.3 & 67.0 & 19,096 & $-$14.99 ($-$27.85, $-$2.13) & $-$13.42 ($-$36.39, 9.56) \\
+gpt-6-luna flag & videos scored by both judges & 31.5 & 76.6 & 19,096 & $-$19.43 ($-$40.22, 1.37) & $-$28.17 ($-$78.32, 21.98) \\
+\midrule
+\textit{Comments per 1,000 views} &  &  &  &  &  &  \\
+Human label & labeled videos & 7.3 & 6.1 & 2,947 & 1.05 ($-$0.71, 2.81) & 0.19 ($-$1.14, 1.52) \\
+Qwen flag & labeled videos & 5.6 & 6.5 & 2,947 & 0.16 ($-$1.89, 2.20) & $-$0.81 ($-$2.53, 0.91) \\
+gpt-6-luna flag & labeled videos & 6.1 & 15.9 & 110 & $-$7.39 ($-$14.44, $-$0.34) & 1.17 ($-$3.62, 5.96) \\
+Qwen flag & videos scored by both judges & 4.8 & 9.1 & 19,911 & $-$2.49 ($-$5.44, 0.47) & $-$2.87 ($-$6.28, 0.54) \\
+gpt-6-luna flag & videos scored by both judges & 5.1 & 10.0 & 19,911 & $-$3.90 ($-$8.15, 0.36) & $-$5.45 ($-$13.58, 2.68) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Rates use videos with positive views and are based on cumulative counts. Extreme ratios can arise from small denominators.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Sensitivity of the views comparison to the flag threshold: the flagged share, the ratio of median views, and the within-channel difference in views $+1$.}\label{tab:views_threshold}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccc}\toprule
+Judge & Threshold & Flagged share & Ratio of medians & Within channel \\\midrule
+Qwen & 0.3 & 14.3\% & 1.17 & 51.0\% (33.5, 70.7) \\
+Qwen & 0.4 & 10.1\% & 1.06 & 52.8\% (34.8, 73.1) \\
+Qwen & 0.5 & 7.4\% & 1.07 & 54.6\% (34.0, 78.4) \\
+Qwen & 0.6 & 5.1\% & 1.03 & 55.7\% (34.4, 80.5) \\
+Qwen & 0.7 & 2.8\% & 1.03 & 57.5\% (31.4, 88.8) \\
+Qwen & 0.8 & 0.2\% & 1.15 & 104.6\% (5.4, 297.0) \\
+gpt-6-luna & 0.3 & 18.8\% & 0.83 & 49.5\% (33.9, 67.1) \\
+gpt-6-luna & 0.4 & 17.6\% & 0.86 & 50.1\% (34.5, 67.4) \\
+gpt-6-luna & 0.5 & 17.1\% & 0.89 & 49.8\% (34.7, 66.6) \\
+gpt-6-luna & 0.6 & 15.7\% & 0.95 & 53.0\% (36.7, 71.1) \\
+gpt-6-luna & 0.7 & 14.9\% & 0.99 & 54.2\% (37.6, 72.7) \\
+gpt-6-luna & 0.8 & 13.2\% & 1.02 & 57.4\% (40.1, 77.0) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize All scored videos (those scored by both judges when gpt-6-luna is available). A different judge has its own score scale, so the same threshold does not mean the same flagged share.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Sample construction.}\label{tab:funnel}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lr}\toprule
+Step & Count \\\midrule
+Videos with a valid channel, date and views, scored by the judge & 596,734 \\
+Channels & 1,607 \\
+Channels with an event (first flagged video, score $\geq 0.6$) & 1,166 \\
+\quad dropped: too few earlier videos & 714 \\
+\quad dropped: follow-up not fully observed & 15 \\
+Channels in the analysis & 437 \\
+\quad treated (engagement score above the channel's baseline by 1 SD) & 131 \\
+\quad comparison & 306 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Channels with an event, by whether they enter the analysis.}\label{tab:sample}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccc}\toprule
+ & All event channels & In the analysis & Not in the analysis \\\midrule
+Channels & 1,166 & 437 & 729 \\
+Median uploads before the event & 4 & 32 & 1 \\
+Mean year of the event & 2014.6 & 2015.2 & 2014.2 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Covariate balance between treated ($n=131$) and comparison ($n=306$) channels before and after entropy balancing. SMD is the standardized mean difference.}\label{tab:balance}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccc}\toprule
+Covariate & Treated & Comparison & Comparison, weighted & SMD before & SMD after \\\midrule
+Log(1 + earlier uploads) & 3.80 & 3.71 & 3.80 & 0.09 & 0.00 \\
+Log(1 + uploads, prior 180 days) & 2.86 & 2.82 & 2.86 & 0.04 & 0.00 \\
+Activity trend (last 90 vs. earlier 90 days) & 0.93 & 1.07 & 0.93 & $-$0.10 & $-$0.00 \\
+Baseline popularity (mean log views) & 7.61 & 8.17 & 7.61 & $-$0.35 & 0.00 \\
+Baseline volatility (SD of engagement) & 1.28 & 1.40 & 1.28 & $-$0.26 & $-$0.00 \\
+Engagement trend over the baseline & 4.35 & $-$2.00 & 4.35 & 0.10 & $-$0.00 \\
+Share of earlier videos flagged & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Effective sample size of the weighted comparison group: 205 of 306. Calendar month and event cohort are balanced as well (not shown).
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Outcomes per channel, treated against comparison channels (means). The last two columns divide treated by comparison, raw and weighted.}\label{tab:outcomes}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccccc}\toprule
+Outcome & Treated & Comparison & Comparison, weighted & Ratio, raw & Ratio, weighted \\\midrule
+Conspiracy uploads, days 31 to 180 & 2.73 & 2.79 & 3.27 & 0.98 & 0.84 \\
+All uploads, days 31 to 180 & 46.69 & 52.09 & 52.01 & 0.90 & 0.90 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Monthly ratios (treated vs. balanced comparison channels) after the day-30 landmark; 95\% robust intervals.}\label{tab:dynamic}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcc}\toprule
+Follow-up month & Conspiracy uploads & All uploads \\\midrule
+Month 1 (days 31 to 60) & 1.03 (0.62, 1.73) & 0.95 (0.71, 1.26) \\
+Month 2 (days 61 to 90) & 1.03 (0.58, 1.82) & 0.74 (0.54, 1.02) \\
+Month 3 (days 91 to 120) & 1.40 (0.75, 2.60) & 0.82 (0.62, 1.10) \\
+Month 4 (days 121 to 150) & 0.71 (0.43, 1.18) & 0.74 (0.56, 1.00) \\
+Month 5 (days 151 to 180) & 0.66 (0.39, 1.11) & 0.69 (0.51, 0.93) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Robustness of the conspiracy-upload ratio (treated vs. balanced comparison channels) to design choices. Naive analysis, 95\% robust intervals.}\label{tab:robust}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccrc}\toprule
+Variant & Channels & Treated & Ratio & 95\% interval \\\midrule
+Main specification & 437 & 131 & 0.96 & (0.63, 1.45) \\
+Event requires 2 more flagged uploads in the next 5 & 335 & 100 & 1.09 & (0.77, 1.54) \\
+Threshold: 0.5 SD & 437 & 203 & 0.90 & (0.61, 1.32) \\
+Threshold: 1.5 SD & 437 & 76 & 1.26 & (0.78, 2.02) \\
+Top quartile of the engagement score & 437 & 110 & 1.01 & (0.65, 1.58) \\
+Continuous score (ratio per 1 SD) & 437 & -- & 1.00 & (0.81, 1.24) \\
+Lifetime log views (no age adjustment) & 437 & 133 & 0.95 & (0.63, 1.44) \\
+Likes (age-adjusted) & 398 & 120 & 0.87 & (0.53, 1.43) \\
+Comments (age-adjusted) & 371 & 129 & 1.53 & (0.99, 2.38) \\
+Follow-up: days 31 to 90 & 440 & 131 & 1.05 & (0.67, 1.65) \\
+Follow-up: days 31 to 365 & 430 & 130 & 0.91 & (0.63, 1.30) \\
+No landmark (days 1 to 180) & 437 & 131 & 0.98 & (0.67, 1.45) \\
+At least 5 earlier videos & 561 & 177 & 0.93 & (0.65, 1.35) \\
+At least 20 earlier videos & 309 & 92 & 1.16 & (0.70, 1.95) \\
+Flag threshold 0.7 & 454 & 135 & 0.83 & (0.57, 1.22) \\
+Flag threshold 0.5 & 414 & 139 & 1.49 & (0.94, 2.39) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize The continuous-score row is a ratio per 1 SD of the engagement score; all other rows compare high with ordinary engagement.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Association between high early engagement on a channel's first conspiracy video and later output (days 31 to 180). Ratios compare treated with entropy-balanced comparison channels; 95\% intervals in parentheses. The corrected column adjusts for labeling error by MC-SIMEX.}\label{tab:main}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcc}\toprule
+ & Naive & MC-SIMEX corrected \\\midrule
+Channels (treated) & 437 (131) & 437 (131) \\
+Conspiracy uploads, ratio & 0.96 (0.63, 1.45) & 0.92 (0.36, 2.63) \\
+All uploads, ratio & 0.79 (0.61, 1.03) & 0.66 (0.47, 1.07) \\
+Share conspiracy, difference & 0.024 ($-$0.013, 0.061) & +0.040 ($-$0.000, +0.086) \\
+E-value (point; limit nearest 1) & 1.26; 1.00 &  \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Treated: engagement score of the first flagged video more than 1 SD above the channel's earlier history. Balancing covariates: earlier uploads, recent activity and its trend, baseline popularity, volatility and trend of engagement, share of earlier videos flagged, calendar month, event cohort. The share difference falls mechanically when total uploads fall. All estimates are associations, not causal effects.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Channel-month event study: ratio of expected monthly uploads, treated vs. balanced comparison channels, by month relative to the event (month 1 = days 31 to 60). Poisson with month fixed effects and pre-event covariates; 95\% intervals clustered by channel. Conspiracy uploads are analysed after the landmark only; for all uploads month -1 is the reference.}\label{tab:panel_es}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcc}\toprule
+Month & Conspiracy uploads & All uploads \\\midrule
+-6 & -- & 0.94 (0.58, 1.53) \\
+-5 & -- & 0.98 (0.63, 1.54) \\
+-4 & -- & 0.92 (0.61, 1.38) \\
+-3 & -- & 1.00 (0.68, 1.48) \\
+-2 & -- & 1.04 (0.74, 1.45) \\
+-1 & -- & -- \\
+0 & -- & 1.19 (0.69, 2.04) \\
+1 & 1.06 (0.61, 1.85) & 1.16 (0.78, 1.74) \\
+2 & 0.94 (0.53, 1.66) & 0.93 (0.58, 1.50) \\
+3 & 1.41 (0.75, 2.65) & 0.99 (0.65, 1.49) \\
+4 & 0.74 (0.44, 1.25) & 0.88 (0.56, 1.39) \\
+5 & 0.68 (0.41, 1.15) & 0.80 (0.51, 1.25) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Pooled follow-up (months 1 to 5): ratio of monthly conspiracy uploads, treated vs. balanced comparison channels. Poisson, month fixed effects, pre-event covariates, 95\% intervals clustered by channel.}\label{tab:panel_pooled}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lc}\toprule
+Specification & Ratio (95\% CI) \\\midrule
+without lag & 0.96 (0.63, 1.45) \\
+with lag of uploads & 1.01 (0.68, 1.50) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize The lag adds the log of the previous month's uploads (for month 1, the event month) as a control.
+\end{table}
+
+\begin{table}[t]\centering\small
+\caption{Additional robustness checks for the conspiracy-upload ratio (treated vs. comparison). Intervals are 95\% robust or bootstrap intervals; no labeling-error correction.}\label{tab:robust2}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccc}\toprule
+Check & Channels & Ratio & 95\% interval \\\midrule
+\textit{Estimator} &  &  &  \\
+No adjustment (raw ratio of means) & 437 & 0.98 & (0.61, 1.57) \\
+Regression adjustment only (no weights) & 437 & 1.01 & (0.65, 1.57) \\
+Propensity-score weighting (ATT) & 437 & 0.80 & (0.47, 1.27) \\
+Propensity weighting, weights capped at the 95th percentile & 437 & 0.84 & (0.57, 1.41) \\
+Propensity-score matching, 3 nearest controls & 437 & 0.91 & (0.47, 1.70) \\
+OLS on log(1 + count), covariates (approx. ratio) & 437 & 1.02 & (0.85, 1.21) \\
+\midrule
+\textit{Outliers and influence} &  &  &  \\
+Drop channels above the 99th percentile of conspiracy uploads & 432 & 1.00 & (0.70, 1.43) \\
+Drop the 5 channels with the most conspiracy uploads & 432 & 1.00 & (0.70, 1.43) \\
+Counts capped at the 99th percentile & 437 & 0.94 & (0.64, 1.38) \\
+Balancing weights capped at the 95th percentile & 437 & 0.96 & (0.62, 1.46) \\
+\midrule
+\textit{Covariate set} &  &  &  \\
+Without Log(1 + earlier uploads) & 437 & 0.90 & (0.59, 1.38) \\
+Without Log(1 + uploads, prior 180 days) & 437 & 0.95 & (0.62, 1.44) \\
+Without Activity trend (last 90 vs. earlier 90 days) & 437 & 0.92 & (0.60, 1.41) \\
+Without Baseline popularity (mean log views) & 437 & 1.04 & (0.69, 1.56) \\
+Without Baseline volatility (SD of engagement) & 437 & 0.92 & (0.60, 1.42) \\
+Without Engagement trend over the baseline & 437 & 0.96 & (0.61, 1.50) \\
+Without Share of earlier videos flagged & 437 & 0.96 & (0.63, 1.45) \\
+Only earlier uploads and recent activity & 437 & 1.04 & (0.67, 1.60) \\
+\midrule
+\textit{Definitions} &  &  &  \\
+Age adjustment with 10 bins & 437 & 0.93 & (0.61, 1.41) \\
+Age adjustment with 40 bins & 437 & 0.97 & (0.64, 1.46) \\
+Baseline: median and MAD instead of mean and SD & 437 & 0.74 & (0.49, 1.11) \\
+Baseline: the 20 most recent earlier videos & 437 & 1.05 & (0.68, 1.61) \\
+Require at least 180 days of history before the event & 313 & 1.05 & (0.63, 1.74) \\
+Require at least 365 days of history before the event & 253 & 1.05 & (0.55, 1.99) \\
+Event: first flag followed by 1 more flag in the next 5 & 389 & 0.80 & (0.56, 1.15) \\
+Event: first flag followed by 3 more flags in the next 5 & 271 & 1.26 & (0.90, 1.77) \\
+\midrule
+\textit{Subsample} &  &  &  \\
+Event in 2016 or earlier & 263 & 0.67 & (0.36, 1.23) \\
+Event after 2016 & 174 & 0.64 & (0.25, 1.66) \\
+Below-median baseline popularity & 219 & 0.91 & (0.56, 1.48) \\
+Above-median baseline popularity & 218 & 0.87 & (0.52, 1.46) \\
+Below-median recent activity & 229 & 0.60 & (0.34, 1.07) \\
+Above-median recent activity & 208 & 1.27 & (0.79, 2.04) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\footnotesize Permutation test of the main estimate (treatment shuffled within cohorts, 1000 draws): p = 0.85. Propensity and matching intervals are channel bootstraps that re-estimate the propensity score.
+\end{table}

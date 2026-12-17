@@ -1,0 +1,21 @@
+column,meaning
+channel,channel identifier
+channel_index,row index of the channel in the sorted video table
+event_video_id,first flagged video (the event)
+event_date,its publication date
+event_year / event_month,calendar year and month of the event
+engagement_score_z,"event video's engagement relative to the channel's earlier unflagged videos, in SDs (age-adjusted unless eng is changed)"
+treatment_H,1 if engagement_score_z > k (main: k = 1); the score itself when treat = cont
+treated,treatment_H as 0/1
+balancing_weight,entropy-balancing weight (treated = 1; comparison channels reweighted to treated means)
+conspiracy_uploads_d31_180,primary outcome: flagged uploads from day 31 to day 180 after the event
+all_uploads_d31_180,all uploads in the same window
+c_m1..c_m5 / t_m1..t_m5,flagged and all uploads in each 30-day month after the landmark
+pre_t1..pre_t6,all uploads in each of the six 30-day months before the event
+x_n,log(1 + earlier uploads)
+x_rate,log(1 + uploads in the prior 180 days)
+x_trend,"log(1 + uploads, last 90 d) - log(1 + uploads, the 90 d before)"
+x_pop,baseline mean of log(1 + views)
+x_vol,baseline SD of the engagement measure
+x_etrend,"slope of the engagement measure over the baseline, per year"
+x_pcs,share of earlier videos flagged
