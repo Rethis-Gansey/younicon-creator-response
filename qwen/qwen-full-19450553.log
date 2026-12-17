@@ -1,0 +1,13 @@
+waiting for the server (port 30553)...
+server up after about 50 s
+notebook: /home/rg6905/YouNiCon/YouNICon_LLM_classification.ipynb
+Traceback (most recent call last):
+  File "/home/rg6905/YouNiCon/qwen/run_full.py", line 131, in <module>
+    main()
+  File "/home/rg6905/YouNiCon/qwen/run_full.py", line 63, in main
+    ns = load_cells(nb)
+         ^^^^^^^^^^^^^^
+  File "/home/rg6905/YouNiCon/qwen/run_full.py", line 37, in load_cells
+    exec(compile("".join(code["source"]), f"<{key}>", "exec"), ns)
+  File "<## 1. Config>", line 4, in <module>
+ModuleNotFoundError: No module named 'pandas'
