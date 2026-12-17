@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Cumulative views of conspiracy and other videos, by classification (unadjusted). The ratio is the median for conspiracy videos divided by the median for other videos; the interval is a bootstrap 95\% interval over videos.}\label{tab:views_summary}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrrrcrr}\toprule
+Classification & Sample & Conspiracy $n$ & Other $n$ & Median, conspiracy & Median, other & Ratio of medians & Mean, conspiracy & Mean, other \\\midrule
+Human label & labeled videos & 1,144 & 2,015 & 4,316 & 2,022 & 2.13 (1.88, 2.56) & 27,245 & 20,031 \\
+Qwen flag & labeled videos & 521 & 2,638 & 4,473 & 2,512 & 1.78 (1.48, 2.31) & 33,010 & 20,596 \\
+gpt-6-luna flag & labeled videos & 31 & 84 & 4,620 & 12,014 & 0.38 (0.16, 0.63) & 31,124 & 27,103 \\
+\midrule
+Qwen flag & videos scored by both judges & 1,060 & 19,631 & 11,057 & 10,728 & 1.03 (0.91, 1.19) & 60,353 & 35,007 \\
+gpt-6-luna flag & videos scored by both judges & 3,534 & 17,157 & 9,700 & 10,914 & 0.89 (0.79, 0.98) & 50,909 & 33,297 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright Views are highly skewed, so medians are the main summary. The judges' flags are not corrected for labeling error.\par}
+\end{table}

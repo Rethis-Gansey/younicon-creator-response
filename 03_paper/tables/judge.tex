@@ -1,0 +1,9 @@
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The flag (calibrated score $\geq 0.6$) against human labels, with 95\% Wilson intervals.}\label{tab:judge}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrcrrrrccc}\toprule
+Sample & $n$ & AUC & TP & FP & FN & TN & Sensitivity & Specificity & Precision \\\midrule
+Development set & 2,127 & 0.867 & 413 & 47 & 651 & 1,016 & 0.39 (0.36, 0.42) & 0.96 (0.94, 0.97) & 0.90 (0.87, 0.92) \\
+Test set (random sample) & 400 & 0.904 & 36 & 12 & 44 & 308 & 0.45 (0.35, 0.56) & 0.96 (0.94, 0.98) & 0.75 (0.61, 0.85) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright Precision depends on the share of conspiracy videos in the sample; the development set contains more of them than the random test set.\par}
+\end{table}

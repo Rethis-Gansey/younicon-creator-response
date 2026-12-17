@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Difference in views between conspiracy and other videos, adjusted for year of upload (year-adjusted) and additionally for the channel (within channel). Percentage difference in views $+1$ with 95\% intervals clustered by channel.}\label{tab:views_adj}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrcrrc}\toprule
+Classification & Sample & $n$ & Year-adjusted & $n$ (within) & Channels & Within channel \\\midrule
+Human label & labeled videos & 3,159 & 113.8\% (57.6, 190.0) & 2,033 & 271 & 44.8\% (23.9, 69.3) \\
+Qwen flag & labeled videos & 3,159 & 122.6\% (59.8, 210.0) & 1,401 & 173 & 51.8\% (22.3, 88.4) \\
+gpt-6-luna flag & labeled videos & 115 & 41.9\% ($-$61.6, 424.7) & 81 & 7 & 55.2\% ($-$9.7, 167.0) \\
+\midrule
+Qwen flag & videos scored by both judges & 20,691 & 97.5\% (5.6, 269.3) & 16,957 & 40 & 55.7\% (34.4, 80.5) \\
+gpt-6-luna flag & videos scored by both judges & 20,691 & 47.2\% ($-$31.6, 216.4) & 19,879 & 49 & 49.8\% (34.7, 66.6) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright Percentage difference $=100(e^{b}-1)$, where $b$ is the coefficient on conspiracy in a regression of $\log(1+\text{views})$. Within-channel models use only channels with both kinds of video. Associations, not causal effects.\par}
+\end{table}

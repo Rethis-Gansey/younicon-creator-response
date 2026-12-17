@@ -1,0 +1,17 @@
+# data and score files (not shared)
+*.csv
+*.csv.gz
+*.jsonl
+llm_runs/
+data/*
+!data/README.md
+!data/.gitkeep
+# notebooks / python / LaTeX clutter
+.ipynb_checkpoints/
+__pycache__/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+.env

@@ -1,0 +1,131 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,booktabs,enumitem,float,caption,microtype}
+\usepackage[T1]{fontenc}\usepackage{mathptmx}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Does High Early Engagement on a Conspiracy Video Predict More Conspiracy Uploads?}\\[3pt]
+Togbedji Gansey and Emmanuel Nyaiwet\\[1pt]
+{\small Project YouNICon \quad All results are associations, not causal effects.}
+\end{center}
+
+\section{Research question}
+\begin{itemize}
+\item \textbf{Question:} when a YouTube channel's \emph{first observed conspiracy video} gets unusually high early engagement, does the channel upload more conspiracy videos afterward?
+\item \textbf{Also asked (descriptive):} do conspiracy videos get more views than other videos?
+\item \textbf{Outcome:} number of conspiracy uploads in days 31--180 after the event video; all uploads are tracked as a second outcome.
+\end{itemize}
+
+\section{Motivation}
+\begin{itemize}
+\item Platform attention is visible to creators through views and other engagement. If creators respond to it, a single well-received conspiracy video could change what a channel produces next.
+\item That would matter for how conspiracy content spreads and for how platforms and researchers think about audience rewards.
+\item Existing data describe conspiracy content on YouTube, but we need a within-channel, before-and-after design to ask about creator response. Our data (YouNICon, Liaw et al., 2023) record every video of each channel, which makes this possible.
+\end{itemize}
+
+\section{Data}
+\begin{itemize}
+\item \textbf{YouNICon corpus:} 596,967 videos from 1,607 channels (596,734 videos in 1,607 channels have a valid channel, date, and view count). Views are cumulative as of the scrape date (27 Feb 2022).
+\item \textbf{Human labels:} 3,161 videos labeled by people (1,144 conspiracy, about 2,015 other). A random test set of 400 videos is held out.
+\item \textbf{Classifier (``judge''):} a language model (Qwen3-8B) scores each video's conspiracy content. The score is calibrated against human labels, and a video is flagged at a calibrated score of at least 0.6.
+\item \textbf{Judge quality (random test set):} AUC 0.904, specificity 0.96, sensitivity 0.45, precision 0.75 (Table~\ref{tab:judge}, Fig.~\ref{fig:roc}). The flag is conservative: it misses more than half of conspiracy videos.
+\item \textbf{Analysis sample:} of 1,166 channels with a flagged video, 714 are dropped for too few earlier videos and 15 for incomplete follow-up. This leaves 437 channels: 131 treated and 306 comparison.
+\end{itemize}
+
+\begin{table}[!htb]\centering\footnotesize
+\caption{Judge flag (calibrated score $\ge 0.6$) against human labels, 95\% Wilson intervals.}\label{tab:judge}
+\begin{tabular}{lrrlll}\toprule
+Sample & $n$ & AUC & Sensitivity & Specificity & Precision\\\midrule
+Development set & 2,127 & 0.867 & 0.39 (0.36, 0.42) & 0.96 (0.94, 0.97) & 0.90 (0.87, 0.92)\\
+Test set (random) & 400 & 0.904 & 0.45 (0.35, 0.56) & 0.96 (0.94, 0.98) & 0.75 (0.61, 0.85)\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.5\linewidth]{figures/fig_roc.pdf}
+\caption{ROC curve of the judge on the human-labeled samples. The square marks the flag (score $\ge 0.6$).}\label{fig:roc}
+\end{figure}
+
+\section{Methods}
+\begin{itemize}
+\item \textbf{Event:} the channel's first flagged video. The event channel must have enough earlier videos to describe its usual engagement.
+\item \textbf{Engagement measure:} $\log(1+\mathrm{views})$ adjusted for video age (20 age bins, estimated within channel on unflagged videos). We then standardize the event video's adjusted value against that channel's own earlier videos (mean and SD).
+\item \textbf{Treatment:} the event video is more than 1 SD above the channel's baseline. This gives 131 treated and 306 comparison channels.
+\item \textbf{Landmark design:} treatment is measured in the first 30 days; outcomes are counted in days 31--180. This avoids using future uploads to define treatment.
+\item \textbf{Estimator:} entropy balancing weights make comparison channels match treated channels on earlier uploads, recent activity and its trend, baseline popularity, volatility and trend of engagement, share of earlier videos flagged, calendar month, and event cohort. We then fit a weighted Poisson model with robust standard errors and report the ratio of conspiracy uploads, treated over comparison.
+\item \textbf{Labeling error:} MC-SIMEX adds extra misclassification, then extrapolates back to no error. It assumes errors are independent of the outcome.
+\item \textbf{Other checks:} E-value for unobserved confounding; a permutation test (treatment shuffled within cohorts, 1,000 draws); a channel-month panel with month fixed effects, a pre-event placebo, and a lag of earlier uploads; and 47 robustness specifications.
+\end{itemize}
+
+\section{Results}
+\subsection*{A. Conspiracy videos get more views (descriptive)}
+\begin{itemize}
+\item \textbf{Raw:} the median conspiracy video has 4,316 views against 2,022 for other videos (ratio 2.13; bootstrap interval 1.88 to 2.56). The judge's flag gives the same picture (4,248 vs.\ 1,971).
+\item \textbf{Adjusted for upload year:} conspiracy videos have 113.8\% more views +1 (95\% CI 57.6 to 190.0).
+\item \textbf{Within channel} (same channel, both kinds of video, 271 channels): the difference is smaller but still positive, 44.8\% (23.9 to 69.3). Part of the raw gap is between channels and part is within them.
+\item \textbf{Likes and comments per 1,000 views} do not differ clearly for human labels (likes $-1.60$, CI $-3.77$ to $0.57$; comments $+0.19$, CI $-1.14$ to $1.52$, within channel).
+\item The estimate is stable across flag thresholds 0.3 to 0.7: the within-channel difference is 51\% to 58\% for Qwen.
+\end{itemize}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_views_diff.pdf}
+\caption{Difference in views +1, conspiracy vs.\ other videos, with 95\% intervals clustered by channel.}\label{fig:views}
+\end{figure}
+
+\subsection*{B. Early engagement and later conspiracy uploads}
+\begin{itemize}
+\item \textbf{Main estimate:} treated channels upload about the same number of conspiracy videos as balanced comparison channels, ratio 0.96 (95\% CI 0.63 to 1.45). After the MC-SIMEX correction the ratio is 0.92 (0.36 to 2.63). Both intervals contain 1.
+\item \textbf{All uploads} are somewhat lower in treated channels: ratio 0.79 (0.61 to 1.03) naive, 0.66 (0.47 to 1.07) corrected.
+\item \textbf{Balance:} before weighting the largest gaps are baseline popularity (SMD $-0.35$) and volatility ($-0.26$); after weighting all SMDs are 0.00 (effective comparison size 205 of 306).
+\item \textbf{Timing:} monthly conspiracy-upload ratios range from 0.66 to 1.40 in months 1--5, with every interval including 1. For all uploads, the pre-event months are 0.92 to 1.04 (no pre-trend).
+\item \textbf{Panel with lag:} pooled ratio 0.96 (0.63, 1.45) without the lag and 1.01 (0.68, 1.50) with it.
+\item \textbf{Permutation test:} $p = 0.85$.
+\item \textbf{Robustness:} across 15 design variants the ratio is 0.83 to 1.53 and across 32 further checks (estimator, outliers, covariate set, definitions, subsamples) 0.60 to 1.27. All intervals include 1, and the two closest to excluding it are comments as the engagement measure (1.53; 0.99 to 2.38) and flag threshold 0.5 (1.49; 0.94 to 2.39).
+\end{itemize}
+
+\begin{table}[!htb]\centering\footnotesize
+\caption{Main result: later output (days 31--180) of treated vs.\ balanced comparison channels; 95\% intervals.}\label{tab:main}
+\begin{tabular}{lll}\toprule
+ & Naive & MC-SIMEX corrected\\\midrule
+Channels (treated) & 437 (131) & 437 (131)\\
+Conspiracy uploads, ratio & 0.96 (0.63, 1.45) & 0.92 (0.36, 2.63)\\
+All uploads, ratio & 0.79 (0.61, 1.03) & 0.66 (0.47, 1.07)\\
+Share conspiracy, difference & 0.024 ($-$0.013, 0.061) & +0.040 ($-$0.000, +0.086)\\
+E-value (point; limit nearest 1) & \multicolumn{2}{c}{1.26; 1.00}\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_forest.pdf}
+\caption{Ratio of conspiracy uploads (treated vs.\ comparison): main specification, MC-SIMEX correction, and design variants.}\label{fig:forest}
+\end{figure}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_dynamic.pdf}
+\caption{Monthly ratios: placebo for all uploads before the event, and conspiracy and all uploads after the landmark.}\label{fig:dyn}
+\end{figure}
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Associations only.} Treatment is not randomized. Unobserved confounding cannot be ruled out (E-value 1.26; limit 1.00 because the interval includes the null).
+\item \textbf{Imprecise.} Only 131 channels are treated. The intervals rule out large effects but not moderate ones: naive 0.63 to 1.45, corrected 0.36 to 2.63. An estimate near 1 is not proof of no effect.
+\item \textbf{Measurement.} The judge finds fewer than half of conspiracy videos (sensitivity 0.45). MC-SIMEX assumes the errors do not depend on the outcome, which may not hold, and the corrected interval is very wide.
+\item \textbf{Who is analysed.} 437 of 1,166 event channels qualify. They are established channels (median 32 earlier uploads vs.\ 1 for the excluded), so results do not describe new or small channels.
+\item \textbf{Definitions.} ``First observed'' conspiracy video depends on the judge's flag and on the corpus. Views are cumulative as of Feb 2022 and are age-adjusted, not observed at fixed ages. 2022 is a partial year.
+\item \textbf{Descriptive views result} is also not causal: the gap may reflect topics, audiences or channel growth. The year-adjusted and within-channel estimates differ by a factor of two.
+\item \textbf{Second judge in progress.} A comparison with gpt-6-luna is under way, and scoring is not yet complete, so those results are left out of this report.
+\end{itemize}
+
+\section{Conclusions}
+\begin{itemize}
+\item Conspiracy videos get substantially more views than other videos: about 2 times the median raw, and +45\% within the same channel.
+\item We find no evidence that unusually high early engagement on a channel's first conspiracy video is followed by more conspiracy uploads in the next 150 days (ratio 0.96; permutation $p=0.85$). The result is consistent across 47 alternative specifications.
+\item Treated channels upload somewhat fewer videos overall (ratio 0.79). The conspiracy share of their output is higher by 0.024 (CI $-$0.013 to 0.061), and that difference arises mechanically when total uploads fall.
+\item The data cannot exclude moderate effects in either direction. Next steps are a better-calibrated second judge, more treated channels, and a test of labeling-error assumptions.
+\end{itemize}
+
+\vspace{4pt}\noindent{\footnotesize\textbf{Reference.} S.\ Y.\ Liaw, F.\ Huang, F.\ Benevenuto, H.\ Kwak, J.\ An. YouNICon: YouTube's community of conspiracy videos. ICWSM, 2023.}
+\end{document}

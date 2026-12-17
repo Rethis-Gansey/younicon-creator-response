@@ -1,0 +1,23 @@
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Robustness of the conspiracy-upload ratio (treated vs. balanced comparison channels) to design choices. Naive analysis, 95\% robust intervals.}\label{tab:robust}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lccrc}\toprule
+Variant & Channels & Treated & Ratio & 95\% interval \\\midrule
+Main specification & 437 & 131 & 0.96 & (0.63, 1.45) \\
+Event requires 2 more flagged uploads in the next 5 & 335 & 100 & 1.09 & (0.77, 1.54) \\
+Threshold: 0.5 SD & 437 & 203 & 0.90 & (0.61, 1.32) \\
+Threshold: 1.5 SD & 437 & 76 & 1.26 & (0.78, 2.02) \\
+Top quartile of the engagement score & 437 & 110 & 1.01 & (0.65, 1.58) \\
+Continuous score (ratio per 1 SD) & 437 & -- & 1.00 & (0.81, 1.24) \\
+Lifetime log views (no age adjustment) & 437 & 133 & 0.95 & (0.63, 1.44) \\
+Likes (age-adjusted) & 398 & 120 & 0.87 & (0.53, 1.43) \\
+Comments (age-adjusted) & 371 & 129 & 1.53 & (0.99, 2.38) \\
+Follow-up: days 31 to 90 & 440 & 131 & 1.05 & (0.67, 1.65) \\
+Follow-up: days 31 to 365 & 430 & 130 & 0.91 & (0.63, 1.30) \\
+No landmark (days 1 to 180) & 437 & 131 & 0.98 & (0.67, 1.45) \\
+At least 5 earlier videos & 561 & 177 & 0.93 & (0.65, 1.35) \\
+At least 20 earlier videos & 309 & 92 & 1.16 & (0.70, 1.95) \\
+Flag threshold 0.7 & 454 & 135 & 0.83 & (0.57, 1.22) \\
+Flag threshold 0.5 & 414 & 139 & 1.49 & (0.94, 2.39) \\
+\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip{\footnotesize\raggedright The continuous-score row is a ratio per 1 SD of the engagement score; all other rows compare high with ordinary engagement.\par}
+\end{table}

@@ -1,0 +1,351 @@
+\documentclass[12pt,a4paper,twoside]{article}
+\makeatletter\if@twocolumn\PassOptionsToPackage{switch}{lineno}\else\fi\makeatother
+
+\usepackage{amsfonts,amssymb,amsbsy,latexsym,amsmath,tabulary,graphicx,times,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{url,multirow,morefloats,floatflt,cancel,tfrupee,multicol}
+\makeatletter
+
+\AtBeginDocument{\@ifpackageloaded{textcomp}{}{\usepackage{textcomp}}}
+\makeatother
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage[nointegrals]{wasysym}
+\usepackage[superscript,biblabel]{cite}
+\urlstyle{rm}
+\makeatletter
+
+%Etal definition in references
+\@ifundefined{etal}{\def\etal{\textit{et~al}}}{}
+
+\AtBeginDocument{
+\expandafter\ifx\csname eqalign\endcsname\relax
+\def\eqalign#1{\null\vcenter{\def\\{\cr}\openup\jot\m@th
+  \ialign{\strut$\displaystyle{##}$\hfil&$\displaystyle{{}##}$\hfil
+      \crcr#1\crcr}}\,}
+\fi
+}
+
+\@ifundefined{tsGraphicsScaleX}{\gdef\tsGraphicsScaleX{1}}{}
+\@ifundefined{tsGraphicsScaleY}{\gdef\tsGraphicsScaleY{.9}}{}
+% To automatically resize figures to fit inside the text area
+\def\checkGraphicsWidth{\ifdim\Gin@nat@width>\linewidth
+	\tsGraphicsScaleX\linewidth\else\Gin@nat@width\fi}
+
+\def\checkGraphicsHeight{\ifdim\Gin@nat@height>.9\textheight
+	\tsGraphicsScaleY\textheight\else\Gin@nat@height\fi}
+
+\def\fixFloatSize#1{}%\@ifundefined{processdelayedfloats}{\setbox0=\hbox{\includegraphics{#1}}\ifnum\wd0<\columnwidth\relax\renewenvironment{figure*}{\begin{figure}}{\end{figure}}\fi}{}}
+\let\ts@includegraphics\includegraphics
+
+\def\inlinegraphic[#1]#2{{\edef\@tempa{#1}\edef\baseline@shift{\ifx\@tempa\@empty0\else#1\fi}\edef\tempZ{\the\numexpr(\numexpr(\baseline@shift*\f@size/100))}\protect\raisebox{\tempZ pt}{\ts@includegraphics{#2}}}}
+
+%\renewcommand{\includegraphics}[1]{\ts@includegraphics[width=\checkGraphicsWidth]{#1}}
+\AtBeginDocument{\def\includegraphics{\@ifnextchar[{\ts@includegraphics}{\ts@includegraphics[width=\checkGraphicsWidth,height=\checkGraphicsHeight,keepaspectratio]}}}
+
+\DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
+
+\def\URL#1#2{\@ifundefined{href}{#2}{\href{#1}{#2}}}
+
+\edef\fntEncoding{\f@encoding}
+\def\EUoneEnc{EU1}
+\makeatother
+\def\floatpagefraction{0.8} 
+\def\dblfloatpagefraction{0.8}
+\def\style#1#2{#2}
+\def\xxxguillemotleft{\fontencoding{T1}\selectfont\guillemotleft}
+\def\xxxguillemotright{\fontencoding{T1}\selectfont\guillemotright}
+
+\newif\ifmultipleabstract\multipleabstractfalse%
+\newenvironment{typesetAbstractGroup}{}{}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[hmargin=1.8cm,vmargin=2.2cm]{geometry}%,headsep=0.3in,footskip=0.49in
+\setlength{\columnsep}{0.25in}
+\setlength\headheight{19.5pt}
+
+\makeatletter
+\def\author#1{\gdef\@author{\hskip-\dimexpr(\tabcolsep)\hskip1pt\parbox{\dimexpr\textwidth-1pt}{\centering #1}}}
+
+\let\@articletype\@empty \def\articletype#1{\gdef\@articletype{{\fontsize{14}{16}\selectfont #1}}}
+
+\usepackage{fancyhdr}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{headings}{\fancyhf{}\fancyhead[RE]{\MakeTextUppercase{\textbf{\RunningAuthor}}}\fancyhead[LE]{\textbf{\thepage}}\fancyhead[LO]{\MakeTextUppercase{\textbf{\RunningHead}}}\fancyhead[RO]{\textbf{\thepage}}}\pagestyle{headings}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\textbf{\thepage}}}
+
+\AtBeginDocument{\usepackage{lastpage}}
+\def\title#1{%
+  \gdef\@title{%
+%   {\vspace*{-42pt}\raggedright\fontsize{10}{12}\selectfont\textbf{\MakeTextUppercase{\journalTitle}}\\%
+%   \textbf{Volume xx, Number x, \the\year}\\%
+%   \textbf{Mary Ann Liebert, Inc.}\\%
+%   \textbf{Pp. 1--\pageref{LastPage}}\\%
+%   \textbf{DOI: 10.1089/xxx.xxxx.xxxx}\\}%
+    \ifx\@articletype\@empty\else\@articletype~\\\fi%
+     #1}%
+}
+
+
+\usepackage{abstract}
+\def\abstractname{\textbf{Abstract}}
+\renewenvironment{onecolabstract}
+{\vspace*{-.4pc}\trivlist\item[]\leftskip1pt\noindent\selectfont\hfill\abstractname\hfill\mbox{\null}\par\ignorespaces}{\endtrivlist}
+
+\def\NormalBaseline{\def\baselinestretch{1.1}}
+
+\usepackage{textcase}
+\usepackage[explicit]{titlesec}
+\setcounter{secnumdepth}{5}
+
+\titleformat{\section}[block]{\NormalBaseline\boldmath\bfseries}
+{\thesection.}
+{6pt}
+{#1}
+[]
+\titleformat{\subsection}[hang]{\NormalBaseline\filright\itshape}
+{\thesubsection.}
+{6pt}
+{#1}
+[]
+\titleformat{\subsubsection}[runin]{\NormalBaseline\filright\itshape}
+{\hspace{16pt}\thesubsubsection}
+{6pt}
+{#1}
+[]
+\titleformat{\paragraph}[runin]{\NormalBaseline}
+{\theparagraph}
+{6pt}
+{#1}
+[]
+\titleformat{\subparagraph}[runin]{\NormalBaseline}
+{\thesubparagraph}
+{6pt}
+{#1}
+[]
+
+\titlespacing{\section}{0pt}{1.5\baselineskip}{.2\baselineskip}  
+\titlespacing{\subsection}{0pt}{1.5\baselineskip}{.2\baselineskip}  
+\titlespacing{\subsubsection}{0pt}{1.5\baselineskip}{.2\baselineskip}  
+\titlespacing{\paragraph}{0pt}{.5\baselineskip}{10pt}  
+\titlespacing{\subparagraph}{0pt}{.5\baselineskip}{10pt}
+
+
+\usepackage{caption}
+\DeclareCaptionLabelFormat{figlabel}{Figure #2}
+\captionsetup[figure]{font={footnotesize},labelfont={bf},labelformat=figlabel,skip=1.4pt,aboveskip=1pc,labelsep=period,justification=centering}
+\captionsetup[table]{font={footnotesize},skip=1.4pt,labelsep=period,justification=centering}
+
+\date{}
+\makeatother
+
+% endfloat is off: tables and figures are inserted where they belong
+% \usepackage{endfloat}
+% \usepackage[authoryear]{natbib}
+\usepackage{float}
+\usepackage{booktabs,adjustbox,placeins}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Document content starts below
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+\title{Audience Engagement and Conspiracy Content Production on YouTube}
+\def\RunningHead{
+Engagement and conspiracy uploads
+}
+\def\RunningAuthor{Gansey \etal}
+\author{Togbedji Gansey and Emmanuel Nyaiwet\\
+}
+
+\makeatletter
+\@maketitle
+\begin{onecolabstract}
+% Abstract
+
+\def\keywordstitle{Keywords}
+\smallskip\noindent\textbf{Keywords: }{\normalfont
+YouTube, conspiracy videos, audience engagement, creator behavior
+}
+\end{onecolabstract}
+\makeatother
+\thispagestyle{plain}
+
+% \tableofcontents
+
+\FloatBarrier
+\section{Introduction}
+
+\FloatBarrier
+\section{Background and related literature}
+\subsection{Conspiracy content and recommendation on YouTube}
+\subsection{Engagement, attention, and creator incentives}
+\subsection{Measuring content at scale: LLM classifiers, validation, and labeling error}
+\subsection{What this paper adds}
+
+\FloatBarrier
+\section{Conceptual framework and hypotheses}
+
+\FloatBarrier
+\section{Data}
+\subsection{The YouNICon corpus}
+\input{tables/byyear}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_corpus_by_year.pdf}
+\caption{Videos by year of upload and the share flagged by the judge (not corrected for labeling error).}
+\label{fig:corpus_by_year}
+\end{figure}
+\subsection{Human labels}
+\subsection{The LLM judge and its validation}
+\input{tables/judge}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_roc.pdf}
+\caption{ROC curve of the judge score on the human-labeled sample, with the RoBERTa operating point of the original paper.}
+\label{fig:roc}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_calibration.pdf}
+\caption{Calibration of the judge score against human labels.}
+\label{fig:calibration}
+\end{figure}
+\subsection{Sample construction}
+\input{tables/funnel}
+\input{tables/sample}
+
+\FloatBarrier
+\section{Do conspiracy videos get more views?}
+\subsection{Views by classification}
+\input{tables/views}
+\subsection{Raw views}
+\input{tables/views_summary}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_views_ecdf.pdf}
+\caption{Distribution of log(1 + views) for conspiracy and other videos, by classification.}
+\label{fig:views_ecdf}
+\end{figure}
+\subsection{Views by publication year}
+\input{tables/labeled_year}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_views_by_year.pdf}
+\caption{Median views by year of upload, by classification.}
+\label{fig:views_by_year}
+\end{figure}
+\subsection{Year-adjusted and within-channel differences}
+\input{tables/views_adj}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_views_coefficients.pdf}
+\caption{Difference in views $+1$ between conspiracy and other videos (\%), year-adjusted and within channel, with 95\% intervals clustered by channel.}
+\label{fig:views_coefficients}
+\end{figure}
+\subsection{Likes and comments per 1,000 views}
+\input{tables/rates_adj}
+\subsection{Sensitivity to the flag threshold}
+\input{tables/views_threshold}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_views_threshold.pdf}
+\caption{Ratio of median views and within-channel difference by flag threshold, for each judge.}
+\label{fig:views_threshold}
+\end{figure}
+
+\FloatBarrier
+\section{Empirical strategy}
+\subsection{Engagement measure and age adjustment}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_age_adjustment.pdf}
+\caption{Lifetime log(1 + views) by video age, before and after age adjustment.}
+\label{fig:age_adjustment}
+\end{figure}
+\subsection{Event definition and treatment}
+\subsection{Landmark design and outcomes}
+\subsection{Estimator and balancing weights}
+\subsection{Labeling error and unobserved confounding}
+\subsection{Inference and permutation test}
+
+\FloatBarrier
+\section{Results}
+\subsection{Main result}
+\input{tables/main}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_forest.pdf}
+\caption{Ratio of conspiracy uploads (treated vs. comparison) across the main specification, the MC-SIMEX correction and design variants.}
+\label{fig:forest}
+\end{figure}
+\subsection{Covariate balance and outcomes}
+\input{tables/balance}
+\input{tables/outcomes}
+\subsection{Dynamics}
+\input{tables/dynamic}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_dynamic.pdf}
+\caption{Monthly ratios: placebo before the event, and flagged and all uploads after the landmark.}
+\label{fig:dynamic}
+\end{figure}
+\subsection{Channel-month panel with lags}
+\input{tables/panel_es}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_event_study_panel.pdf}
+\caption{Channel-month event study (Poisson, month fixed effects).}
+\label{fig:event_study_panel}
+\end{figure}
+\input{tables/panel_pooled}
+\subsection{Correction for labeling error}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_simex_extrapolation.pdf}
+\caption{MC-SIMEX: conspiracy-upload ratio with added misclassification and extrapolation back to no error.}
+\label{fig:simex_extrapolation}
+\end{figure}
+
+\FloatBarrier
+\section{Robustness}
+\input{tables/robust}
+\input{tables/robust2}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_robust2.pdf}
+\caption{All additional robustness checks.}
+\label{fig:robust2}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig_spec_curves.pdf}
+\caption{Specification curves over the flag threshold and the treatment cutoff.}
+\label{fig:spec_curves}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion and limitations}
+
+\FloatBarrier
+\section{Conclusion}
+
+
+\appendix
+\section{Judge prompt}
+
+\section*{Acknowledgements}
+
+\section*{Author Disclosure Statement}
+
+\nocite{*}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}
