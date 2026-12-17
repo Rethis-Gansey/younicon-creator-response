@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "prompt_hash": "2248c8b5bc",
+  "temperature": 0.0,
+  "low": 0.2,
+  "high": 0.8,
+  "seed": 42,
+  "calibration": [
+    0.1132807424616293,
+    -1.4832567581501113
+  ],
+  "score_mode": "logprob"
+}
