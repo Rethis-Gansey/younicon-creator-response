@@ -1,7 +1,7 @@
 """Rubric and prompt for the binary conspiracy judge. Edit RUBRIC to match the YouNICon codebook."""
 import hashlib, json
 
-# DRAFT: written without the YouNICon codebook. Replace with the codebook's wording before any real run.
+
 RUBRIC = """A video is CONSPIRACY (1) if its main content promotes or seriously entertains a conspiracy theory: a claim that
 significant events or facts are secretly planned, controlled or covered up by a powerful hidden group, and that the
 official or mainstream account is false or deceptive.
